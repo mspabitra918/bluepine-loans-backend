@@ -10,6 +10,8 @@ import {
   getAdminByEmail,
   listAdminUsersPaginated,
   deactivateAdmin,
+  deleteAdminUser,
+  countActiveAdmins,
 } from "../services/adminService";
 import { listMessages } from "../services/messageService";
 import {
@@ -68,6 +70,13 @@ function formatDate(date: string | null | undefined): string | null {
   });
 
   return formatter.format(d);
+}
+
+// Format a DATE column ("YYYY-MM-DD") as MM/DD/YYYY without timezone conversion.
+function formatDateOnly(date: string | null | undefined): string | null {
+  if (!date) return null;
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(date));
+  return match ? `${match[2]}/${match[3]}/${match[1]}` : null;
 }
 
 const router = Router();
@@ -276,7 +285,7 @@ router.get(
         last_name: app.last_name,
         email: app.email,
         phone: app.phone,
-        date_of_birth: formatDate(app.date_of_birth),
+        date_of_birth: app.date_of_birth,
         dl_state: app.dl_state,
         city: app.city,
         state: app.state,
@@ -289,7 +298,7 @@ router.get(
         employment_length_mo: app.employment_length_mo,
         employer_phone: app.employer_phone,
         pay_frequency: app.pay_frequency,
-        next_pay_date: formatDate(app.next_pay_date),
+        next_pay_date: formatDateOnly(app.next_pay_date),
         income_source: app.income_source,
         address_line2: app.address_line2,
         years_at_address: app.years_at_address,
@@ -453,6 +462,9 @@ router.post(
   },
 );
 
+// Statuses a reviewer may set; admins may set any valid status.
+const REVIEWER_STATUSES = ["bank_reverification", "declined_pb", "declined_hd"];
+
 // PATCH /api/admin/applications/:id — Update status and/or application data
 // The frontend sends snake_case keys (matching DB columns) — map them to the
 // camelCase keys of UpdateApplicationInput.
@@ -532,6 +544,17 @@ router.patch(
         account_decrypted,
         ...rest
       } = req.body ?? {};
+
+      if (
+        status &&
+        req.user!.role === "reviewer" &&
+        !REVIEWER_STATUSES.includes(status)
+      ) {
+        res.status(403).json({
+          error: "Reviewers can only set Re-verification, Declined (PB) or Declined (HD)",
+        });
+        return;
+      }
 
       const updates: UpdateApplicationInput = {};
 
@@ -907,6 +930,57 @@ router.put(
   },
 );
 
+// DELETE /api/admin/users/:id — Permanently delete an admin user (admin only)
+router.delete(
+  "/users/:id",
+  requireAuth(["admin"]),
+  async (req: AuthRequest, res: Response) => {
+    try {
+      const { id } = req.params as { id: string };
+
+      if (id === req.user?.userId) {
+        return res.status(400).json({
+          error: "You cannot delete your own account",
+        });
+      }
+
+      const user = await getAdminById(id);
+      if (!user) {
+        return res.status(404).json({
+          error: "User not found",
+        });
+      }
+
+      // Never delete the last active admin, or nobody could manage users
+      if (user.role === "admin" && user.is_active) {
+        if ((await countActiveAdmins()) <= 1) {
+          return res.status(400).json({
+            error: "Cannot delete the last admin user",
+          });
+        }
+      }
+
+      const deleted = await deleteAdminUser(id);
+      if (!deleted) {
+        return res.status(404).json({
+          error: "User not found",
+        });
+      }
+
+      return res.json({
+        success: true,
+        message: "User deleted successfully",
+      });
+    } catch (error) {
+      console.error("Delete user error:", error);
+
+      return res.status(500).json({
+        error: "Failed to delete user",
+      });
+    }
+  },
+);
+
 // GET /api/admin/messages — List contact messages
 router.get(
   "/messages",
@@ -1065,7 +1139,7 @@ router.get(
           app?.first_name,
           app?.email,
           app?.phone,
-          formatDate(app?.date_of_birth),
+          app?.date_of_birth,
           app?.ssn_decrypted,
           app?.dl_decrypted,
           app?.dl_state,
@@ -1081,7 +1155,7 @@ router.get(
           app?.employment_length_mo,
           app?.income_source,
           app?.pay_frequency,
-          formatDate(app?.next_pay_date),
+          formatDateOnly(app?.next_pay_date),
           app?.address_line2,
           app?.years_at_address,
           app?.housing_status,
@@ -1226,7 +1300,7 @@ router.get(
         .text("Lender:", leftColX, metadataTopY, { width: columnWidth });
       doc
         .font("Helvetica")
-        .text("Finnable Loans", { width: columnWidth })
+        .text("Bluepine Loans", { width: columnWidth })
         .text("626 Wilshire Blvd - 5th Floor, Ste 575, Los Angeles, CA 90017", {
           width: columnWidth,
         })
@@ -1289,7 +1363,7 @@ router.get(
         `Disbursement of the $${principal.toFixed(2)} loan is strictly contingent upon completing this step.`,
       );
       doc.text(
-        "Deposit: Finnable Loans will deposit approx. $1,000+ into your bank account for verification.",
+        "Deposit: Bluepine Loans will deposit approx. $1,000+ into your bank account for verification.",
       );
       doc.text(
         "Return: You must return the full verified amount to us immediately via Cash App, Apple Pay, or in-person.",
@@ -1345,7 +1419,7 @@ router.get(
 
       doc.font("Helvetica").fontSize(10);
       doc.text("Lender:", 50, signatureY);
-      doc.text("Finnable Loans", 50, signatureY + 15);
+      doc.text("Bluepine Loans", 50, signatureY + 15);
       doc.text(
         "By: ______________________ (Albert Howard)",
         50,

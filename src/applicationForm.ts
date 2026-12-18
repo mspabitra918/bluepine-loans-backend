@@ -2,7 +2,7 @@ import { z } from "zod";
 
 /**
  * The apply wizard's payload, section for section — mirrors ApplicationFormData
- * in finnable-frontend/components/apply/types.ts. Types are deliberately
+ * in bluepineloans-frontend/components/apply/types.ts. Types are deliberately
  * loose (the client sends NaN for unanswered numbers, which JSON turns into
  * null): range and enum checks happen in applicationService before the write,
  * where they can name the offending column.

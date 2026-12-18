@@ -5,7 +5,7 @@ const router = Router();
 const getBaseUrl = () => {
   const configuredUrl = process.env.FRONTEND_URL || process.env.SITE_URL;
   if (!configuredUrl) {
-    return "https://www.finnable.com";
+    return "https://www.bluepineloans.com";
   }
 
   return configuredUrl.replace(/\/$/, "");

@@ -37,13 +37,18 @@ app.use((_req, res, next) => {
 app.use(
   cors({
     origin: [
-      "https://admin.finnable.com",
-      "https://finnable.vercel.app",
-      "www.finnable.com",
-      "https://finnable.com",
-      "https://www.finnable.com",
-      "finnable.com",
+      "https://admin.bluepineloans.com",
+      "https://bluepineloans.vercel.app",
+      "www.bluepineloans.com",
+      "https://bluepineloans.com",
+      "https://www.bluepineloans.com",
+      "bluepineloans.com",
       process.env.FRONTEND_URL || "http://localhost:3000",
+      "http://localhost:3000",
+      "http://localhost:3001",
+      "https://bluepineloans.com",
+      "https://www.bluepineloans.com",
+      "bluepineloans.com",
     ],
     credentials: true,
   }),
@@ -65,7 +70,7 @@ app.use(
   "/api/docs",
   swaggerUi.serve,
   swaggerUi.setup(openApiSpec, {
-    customSiteTitle: "Finnable Loans API",
+    customSiteTitle: "Bluepine Loans API",
     swaggerOptions: { persistAuthorization: true },
   }),
 );
@@ -86,7 +91,7 @@ app.use(sitemapRoutes);
 app.get("/", (_req, res) => {
   res.json({
     status: "OK",
-    message: "Finnable Loans API is running",
+    message: "Bluepine Loans API is running",
   });
 });
 
@@ -109,7 +114,7 @@ app.use(
 // Only listen when running locally (not on Vercel)
 if (!process.env.VERCEL) {
   app.listen(PORT, () => {
-    console.log(`Finnable Loans Backend running on http://localhost:${PORT}`);
+    console.log(`Bluepine Loans Backend running on http://localhost:${PORT}`);
     console.log(`Environment: ${process.env.NODE_ENV || "development"}`);
   });
 }

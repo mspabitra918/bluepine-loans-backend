@@ -44,7 +44,7 @@ router.post("/create-link-token", async (_req: Request, res: Response) => {
       user: {
         client_user_id: "Oakhill-loans-user",
       },
-      client_name: "Finnable Loans",
+      client_name: "Bluepine Loans",
       products: [Products.Auth, Products.Transactions],
       language: "en",
       country_codes: [CountryCode.Us],

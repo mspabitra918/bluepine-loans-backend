@@ -4,7 +4,7 @@ import { promises as dns } from "dns";
 // frontend is bypassed (Postman, curl, scripts).
 //
 // The typo logic below is a copy of
-// finnable-frontend/components/apply/emailSuggestion.ts — keep the two
+// bluepineloans-frontend/components/apply/emailSuggestion.ts — keep the two
 // in sync when adding domains.
 
 const KNOWN_DOMAINS = [

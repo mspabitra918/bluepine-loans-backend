@@ -1,5 +1,5 @@
 {
-  "name": "finnable-backend",
+  "name": "bluepineloans-backend",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -19,7 +19,6 @@
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^22.20.2",
     "@types/nodemailer": "^8.0.1",
-    "@types/pg": "^8.23.1",
     "axios": "^1.13.6",
     "bcryptjs": "^3.0.3",
     "bullmq": "^5.76.10",
@@ -40,6 +39,7 @@
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
     "@types/json2csv": "^5.0.7",
+    "@types/pg": "^8.23.1",
     "@types/swagger-ui-express": "^4.1.8",
     "@types/uuid": "^10.0.0",
     "tsx": "^4.20.0",

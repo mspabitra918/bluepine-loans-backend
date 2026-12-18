@@ -18,8 +18,8 @@ async function main() {
   process.env.SMTP_HOST = "smtp.test";
   process.env.SMTP_USER = "test-user";
   process.env.SMTP_PASS = "test-pass";
-  process.env.FROM_EMAIL = "hello@finnable.com";
-  process.env.FROM_NAME = "Finnable Loans";
+  process.env.FROM_EMAIL = "support@bluepineloans.com";
+  process.env.FROM_NAME = "Bluepine Loans";
 
   const sent: Array<{ subject: string; html: string }> = [];
 

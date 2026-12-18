@@ -10,6 +10,7 @@ import {
   renderDetails,
   renderEmailLayout,
   renderSignOff,
+  siteUrl,
 } from "./emailLayout";
 
 /**
@@ -57,7 +58,6 @@ interface DripTemplate {
 const VERIFY_PATH = "/verify-bank";
 const PHONE_DISPLAY = CONTACT.local.display;
 const PHONE_HREF = CONTACT.local.href;
-const HOME_URL = CONTACT.website;
 
 /** The local support number as a tel: link, for use inside body copy. */
 const PHONE_LINK = localPhoneLink;
@@ -68,16 +68,16 @@ const APPLICATION_SUBMITTED: DripTemplate = {
   tone: COLOR.warning,
   title: "Verify your bank account",
   body: [
-    "Your secure application has been successfully submitted to Finnable Loans!",
+    "Your secure application has been successfully submitted to Bluepine Loans!",
     "To finalize your fixed 10% APR terms and move forward with funding, we need you to securely verify your active bank account.",
-    "Finnable Loans uses bank-grade encryption to verify your account status safely. We will never see or store your online banking login credentials.",
+    "Bluepine Loans uses bank-grade encryption to verify your account status safely. We will never see or store your online banking login credentials.",
     `Once completed, please call our underwriting team at ${PHONE_LINK} (Mon–Fri, 06:00 AM – 04:00 PM PST) to finalize your agreement.`,
   ],
   cta: {
     label: "Verify Bank Account Now",
     target: `verify`,
   },
-  signOff: ["Best regards,", "The Underwriting Team at Finnable Loans"],
+  signOff: ["Best regards,", "The Underwriting Team at Bluepine Loans"],
 };
 
 const BANK_VERIFICATION_LINK: DripTemplate = {
@@ -87,12 +87,12 @@ const BANK_VERIFICATION_LINK: DripTemplate = {
   title: "Securely verify your bank account",
   body: [
     "We received your application a couple of hours ago, but we still need to verify your active bank account before we can approve your funds for deposit.",
-    "To protect your financial data, Finnable Loans uses bank-grade encryption to verify your account status. We will never see or store your online banking login credentials.",
+    "To protect your financial data, Bluepine Loans uses bank-grade encryption to verify your account status. We will never see or store your online banking login credentials.",
     "Please click the secure link below to connect your institution.",
     `Once this quick step is completed, please call our underwriting team at ${PHONE_LINK} so we can finalize your loan agreement.`,
   ],
   cta: { label: "Securely Verify My Bank Account", target: "verify" },
-  signOff: ["Best,", "The Underwriting Team at Finnable Loans"],
+  signOff: ["Best,", "The Underwriting Team at Bluepine Loans"],
 };
 
 const BANK_VERIFICATION_REMINDER: DripTemplate = {
@@ -101,16 +101,16 @@ const BANK_VERIFICATION_REMINDER: DripTemplate = {
   tone: COLOR.warning,
   title: "Your application is almost complete",
   body: [
-    "Your Finnable Loans application is almost complete, but your file is currently paused. We still need you to verify your bank account so we know exactly where to send your funds once approved.",
+    "Your Bluepine Loans application is almost complete, but your file is currently paused. We still need you to verify your bank account so we know exactly where to send your funds once approved.",
     "This process is fully encrypted and takes less than 60 seconds.",
     `If you are experiencing any issues linking your account, our Los Angeles-based team is ready to help. Give us a call at ${PHONE_LINK}.`,
   ],
   cta: { label: "Securely Verify My Bank Account", target: "verify" },
-  signOff: ["Best,", "Finnable Loans Customer Support"],
+  signOff: ["Best,", "Bluepine Loans Customer Support"],
 };
 
 const FINAL_CANCELLATION: DripTemplate = {
-  subject: "Notice: Your Finnable Loans application has been closed",
+  subject: "Notice: Your Bluepine Loans application has been closed",
   label: "Application closed",
   tone: COLOR.muted,
   title: "Your application has been closed",
@@ -123,23 +123,23 @@ const FINAL_CANCELLATION: DripTemplate = {
   signOff: [
     "We wish you the best!",
     "Sincerely,",
-    "The Team at Finnable Loans",
+    "The Team at Bluepine Loans",
   ],
 };
 
 const CALL_REMINDER: DripTemplate = {
-  subject: "Don't lose your spot: Call Finnable Loans to finalize your loan",
+  subject: "Don't lose your spot: Call Bluepine Loans to finalize your loan",
   label: "Call required",
   tone: COLOR.warning,
   title: "Your loan application is waiting",
   body: [
     "Your loan application is sitting securely in our system, but it cannot move forward until you speak with our underwriting team.",
-    "At Finnable Loans, we don't rely entirely on automated bots. We want to ensure you fully understand your fixed 10% APR terms, with absolutely zero hidden fees or prepayment penalties.",
+    "At Bluepine Loans, we don't rely entirely on automated bots. We want to ensure you fully understand your fixed 10% APR terms, with absolutely zero hidden fees or prepayment penalties.",
     "It takes less than five minutes on the phone to review your details and get your funds prepared for release.",
     `Call us today at ${PHONE_LINK} to get your money moving.`,
   ],
   cta: { label: `Call ${PHONE_DISPLAY}`, target: "phone" },
-  signOff: ["Best,", "The Underwriting Team at Finnable Loans"],
+  signOff: ["Best,", "The Underwriting Team at Bluepine Loans"],
 };
 
 const TEMPLATES: Record<number, DripTemplate> = {
@@ -160,11 +160,11 @@ const TEMPLATES: Record<number, DripTemplate> = {
 function ctaHref(target: CtaTarget, applicationId: string): string {
   switch (target) {
     case "verify":
-      return `${process.env.FRONTEND_URL}${VERIFY_PATH}?applicationId=${applicationId}`;
+      return `${siteUrl()}${VERIFY_PATH}?applicationId=${applicationId}`;
     case "phone":
       return PHONE_HREF;
     case "home":
-      return process.env.FRONTEND_URL || HOME_URL;
+      return siteUrl();
   }
 }
 

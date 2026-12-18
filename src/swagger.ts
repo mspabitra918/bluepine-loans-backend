@@ -1,5 +1,5 @@
 /**
- * OpenAPI spec for the Finnable Loans API, served by Swagger UI at /api/docs
+ * OpenAPI spec for the Bluepine Loans API, served by Swagger UI at /api/docs
  * (raw JSON at /api/docs.json). Request bodies are generated from the same zod
  * schemas the routes validate with, so they can't drift from the code.
  *
@@ -86,7 +86,7 @@ const appId = pathParam("application_id", "5-digit application ID");
 export const openApiSpec = {
   openapi: "3.0.3",
   info: {
-    title: "Finnable Loans API",
+    title: "Bluepine Loans API",
     version: "1.0.0",
     description:
       "Public endpoints power the applicant site; `/api/admin/*` endpoints power the admin portal.\n\n" +
@@ -416,6 +416,15 @@ export const openApiSpec = {
           query("role", undefined, { enum: ["admin", "reviewer", "viewer"] }),
           ...pagination,
         ],
+        ...authed(["admin"]),
+      },
+    },
+    "/api/admin/users/{id}": {
+      delete: {
+        tags: ["Admin users"],
+        summary: "Permanently delete a user",
+        description: rolesNote(["admin"]),
+        parameters: [pathParam("id")],
         ...authed(["admin"]),
       },
     },

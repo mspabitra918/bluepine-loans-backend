@@ -181,6 +181,18 @@ export async function updateAdminPassword(
   return count > 0;
 }
 
+export async function deleteAdminUser(id: string): Promise<boolean> {
+  const count = await execute("DELETE FROM admin_users WHERE id = $1", [id]);
+  return count > 0;
+}
+
+export async function countActiveAdmins(): Promise<number> {
+  const row = await queryOne<{ count: string }>(
+    "SELECT COUNT(*) FROM admin_users WHERE role = 'admin' AND is_active = true",
+  );
+  return parseInt(row?.count || "0", 10);
+}
+
 export async function deactivateAdmin(id: string): Promise<boolean> {
   const count = await execute(
     "UPDATE admin_users SET is_active = false, updated_at = NOW() WHERE id = $1",

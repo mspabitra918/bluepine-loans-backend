@@ -9,6 +9,7 @@ import {
   renderDetails,
   renderEmailLayout,
   renderSignOff,
+  siteUrl,
 } from "./emailLayout";
 
 export interface DripEmailDetails {
@@ -37,7 +38,6 @@ interface DripTemplate {
 }
 
 const VERIFY_PATH = "/verify-bank";
-const HOME_URL = CONTACT.website;
 
 // 3. Follow-Up #1 — 6 Hours
 const FOLLOWUP_6H: DripTemplate = {
@@ -112,11 +112,11 @@ const TEMPLATES: Record<number, DripTemplate> = {
 function ctaHref(target: CtaTarget, applicationId: string): string {
   switch (target) {
     case "verify":
-      return `${process.env.FRONTEND_URL || HOME_URL}${VERIFY_PATH}?applicationId=${applicationId}`;
+      return `${siteUrl()}${VERIFY_PATH}?applicationId=${applicationId}`;
     case "phone":
       return CONTACT.local.href;
     case "home":
-      return process.env.FRONTEND_URL || HOME_URL;
+      return siteUrl();
   }
 }
 
@@ -143,7 +143,7 @@ function renderDripEmail(
       ${renderSignOff(
         template.signOff.length
           ? template.signOff.join("<br />")
-          : "Finnable Loans Support",
+          : "Bluepine Loans Support",
       )}
     `,
   });

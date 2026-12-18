@@ -324,7 +324,10 @@ function assertPersistableRanges(
   ) => {
     if (!hasValue(merged[key])) {
       if (required && isNewApplication) {
-        throw new ApplicationStepValidationError(field, `${label} is required.`);
+        throw new ApplicationStepValidationError(
+          field,
+          `${label} is required.`,
+        );
       }
       return;
     }
@@ -353,7 +356,10 @@ function assertPersistableRanges(
     ];
     for (const [keys, label] of required) {
       if (!keys.some((key) => hasValue(merged[key]))) {
-        throw new ApplicationStepValidationError(keys[0], `${label} is required.`);
+        throw new ApplicationStepValidationError(
+          keys[0],
+          `${label} is required.`,
+        );
       }
     }
   }
@@ -375,14 +381,7 @@ function assertPersistableRanges(
     15000,
     false,
   );
-  range(
-    "yearsAtAddress",
-    "yearsAtAddress",
-    "Years at address",
-    0,
-    100,
-    false,
-  );
+  range("yearsAtAddress", "yearsAtAddress", "Years at address", 0, 100, false);
   range(
     "employmentLengthMo",
     "employmentLengthMo",
@@ -740,7 +739,10 @@ function buildApplicationColumnValues(
   const ssn = String(mergedData.ssn ?? "").replace(/\D/g, "");
   const dlNumber = String(mergedData.dlNumber ?? "").trim();
   const accountNumber = String(mergedData.accountNumber ?? "").trim();
-  const routingNumber = String(mergedData.routingNumber ?? "").replace(/\D/g, "");
+  const routingNumber = String(mergedData.routingNumber ?? "").replace(
+    /\D/g,
+    "",
+  );
   const employmentStatus = normalizeEnum(
     mergedData.employmentStatus,
     ENUM_DOMAINS.employmentStatus,
@@ -785,7 +787,9 @@ function buildApplicationColumnValues(
     monthly_housing_cost: hasValue(
       pick(mergedData, "monthlyHousingCost", "monthlyHousingPayment"),
     )
-      ? toAmount(pick(mergedData, "monthlyHousingCost", "monthlyHousingPayment"))
+      ? toAmount(
+          pick(mergedData, "monthlyHousingCost", "monthlyHousingPayment"),
+        )
       : null,
 
     employment_status: employmentStatus,
@@ -809,7 +813,10 @@ function buildApplicationColumnValues(
     ) as string,
 
     bank_name: clip(mergedData.bankName, 100),
-    account_type: normalizeEnum(mergedData.accountType, ENUM_DOMAINS.accountType),
+    account_type: normalizeEnum(
+      mergedData.accountType,
+      ENUM_DOMAINS.accountType,
+    ),
     routing_number_encrypted: routingNumber ? encrypt(routingNumber) : null,
     routing_number_hash: routingNumber ? hashSSN(routingNumber) : null,
     account_number_encrypted: accountNumber ? encrypt(accountNumber) : null,
@@ -862,7 +869,8 @@ function resolveStepTimestamp(raw: unknown, submittedAt: Date): string {
   if (Number.isNaN(parsed.getTime())) return submittedAt.toISOString();
 
   const ageMs = submittedAt.getTime() - parsed.getTime();
-  if (ageMs < 0 || ageMs > 24 * 60 * 60 * 1000) return submittedAt.toISOString();
+  if (ageMs < 0 || ageMs > 24 * 60 * 60 * 1000)
+    return submittedAt.toISOString();
 
   return parsed.toISOString();
 }
@@ -876,7 +884,9 @@ function resolveStepTimestamp(raw: unknown, submittedAt: Date): string {
  * eligibility gates (decline, duplicate, prequal, MLA) beforehand and folded
  * their outcome into `data`.
  */
-export async function submitApplication(input: SubmitApplicationInput): Promise<{
+export async function submitApplication(
+  input: SubmitApplicationInput,
+): Promise<{
   id: string;
   applicationId: string;
   status: string;
@@ -1181,7 +1191,9 @@ export async function saveApplicationStep(
               `loan_amount = CASE WHEN ${param(value)}::numeric > 0 THEN $${params.length}::numeric ELSE loan_amount END`,
             );
           } else if (typeof value === "string") {
-            sets.push(`${column} = COALESCE(NULLIF(${param(value)}, ''), ${column})`);
+            sets.push(
+              `${column} = COALESCE(NULLIF(${param(value)}, ''), ${column})`,
+            );
           } else {
             sets.push(`${column} = COALESCE(${param(value)}, ${column})`);
           }
@@ -1444,13 +1456,7 @@ export async function createApplication(
     ipAddress: input.ipAddress,
     userAgent: input.userAgent,
   });
-  const {
-    ssn,
-    dlNumber,
-    accountNumber,
-    routingNumber,
-    ...safeData
-  } = data;
+  const { ssn, dlNumber, accountNumber, routingNumber, ...safeData } = data;
 
   const id = randomUUID();
   const applicationId = await generateUniqueId(
@@ -1461,7 +1467,10 @@ export async function createApplication(
   const row: Record<string, unknown> = {
     id,
     application_id: applicationId,
-    application_data: JSON.stringify({ ...safeData, leadId: input.leadId || "" }),
+    application_data: JSON.stringify({
+      ...safeData,
+      leadId: input.leadId || "",
+    }),
     ...values,
     monthly_housing_cost: values.monthly_housing_cost ?? 0,
     loan_term: LOAN_TERMS.includes(input.loanTerm) ? input.loanTerm : null,
@@ -2179,7 +2188,10 @@ export async function updateApplication(
     changedFields.account_number_encrypted = "[ENCRYPTED]";
   }
 
-  if (typeof input.routingNumber === "string" && input.routingNumber.length > 0) {
+  if (
+    typeof input.routingNumber === "string" &&
+    input.routingNumber.length > 0
+  ) {
     const routing = input.routingNumber.replace(/\D/g, "");
     sets.push(`routing_number_encrypted = $${i++}`);
     params.push(encrypt(routing));

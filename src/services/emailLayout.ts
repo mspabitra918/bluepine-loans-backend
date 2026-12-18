@@ -1,10 +1,10 @@
 /**
- * Shared HTML email layout + primitives for every Finnable Loans email
+ * Shared HTML email layout + primitives for every Bluepine Loans email
  * (transactional and drip). Mirrors the frontend design system.
  */
 
 /* -------------------------------------------------------------------------- */
-/*  Design system — mirrors finnable-frontend/app/globals.css             */
+/*  Design system — mirrors Bluepine-frontend/app/globals.css             */
 /* -------------------------------------------------------------------------- */
 
 export const COLOR = {
@@ -28,13 +28,34 @@ export const COLOR = {
 export const FONT =
   "Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
 
-/** Same contact details as finnable-frontend/components/CompanyContact.tsx */
+/** Same contact details as Bluepine-frontend/components/CompanyContact.tsx */
 export const CONTACT = {
   address: "626 Wilshire Blvd - 5th Floor, Ste 575, Los Angeles, CA 90017",
-  email: "support@finnable.com",
-  website: "https://www.finnable.com",
+  email: "support@bluepineloans.com",
+  website: "https://www.bluepineloans.com",
   local: { display: "(747) 202-5223", href: "tel:+17472025223" },
 } as const;
+
+/**
+ * Public site URL for links inside emails.
+ * FRONTEND_URL may be a comma-separated list (it is also used for CORS), so
+ * pick a single public https origin from it; fall back to the main website.
+ * Set EMAIL_LINK_URL to override explicitly.
+ */
+export function siteUrl(): string {
+  const candidates = [process.env.EMAIL_LINK_URL]
+    .filter(Boolean)
+    .flatMap((v) => v!.split(","))
+    .map((v) => v.trim().replace(/\/+$/, ""))
+    .filter((v) => /^https?:\/\//.test(v));
+  const isLocal = (v: string) => /\/\/(localhost|127\.0\.0\.1)(:|$)/.test(v);
+  return (
+    candidates.find((v) => v.startsWith("https://") && !isLocal(v)) ||
+    candidates.find((v) => !isLocal(v)) ||
+    candidates[0] ||
+    CONTACT.website
+  );
+}
 
 /** Paragraph / link / strong inline styles shared by every template body. */
 export const P = `style="margin: 0 0 16px; color: ${COLOR.body}; font-family: ${FONT}; font-size: 15px; line-height: 1.65;"`;
@@ -169,7 +190,7 @@ export function renderEmailLayout({
                 <table role="presentation" cellpadding="0" cellspacing="0" border="0">
                   <tr>
                     <td width="28" height="28" align="center" valign="middle" bgcolor="${COLOR.paper}" style="width: 28px; height: 28px; background: ${COLOR.paper}; border-radius: 6px; color: ${COLOR.brand}; font-family: ${FONT}; font-size: 14px; font-weight: 700; line-height: 28px;">L</td>
-                    <td style="padding-left: 10px; color: ${COLOR.paper}; font-family: ${FONT}; font-size: 17px; font-weight: 600; letter-spacing: -0.01em;">Finnable Loans</td>
+                    <td style="padding-left: 10px; color: ${COLOR.paper}; font-family: ${FONT}; font-size: 17px; font-weight: 600; letter-spacing: -0.01em;">Bluepine Loans</td>
                   </tr>
                 </table>
               </a>
@@ -197,7 +218,7 @@ export function renderEmailLayout({
               </p>
               <p style="margin: 0 0 6px; color: ${COLOR.muted}; font-family: ${FONT}; font-size: 13px; line-height: 1.6;">${CONTACT.address}</p>
               <p style="margin: 0; color: ${COLOR.body}; font-family: ${FONT}; font-size: 13px; line-height: 1.6;">
-                <a href="${CONTACT.website}" style="${footerLink}">www.finnable.com</a>
+                <a href="${CONTACT.website}" style="${footerLink}">www.bluepineloans.com</a>
               </p>
 
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top: 24px;">
@@ -205,9 +226,9 @@ export function renderEmailLayout({
                   <td style="border-top: 1px solid ${COLOR.line}; padding-top: 20px; color: ${COLOR.muted}; font-family: ${FONT}; font-size: 12px; line-height: 1.6;">
                     All loan approvals, rates, and funding times depend on individual eligibility verification, bank authorization, and underwriting guidelines.
                     <br /><br />
-                    This is an automated email from Finnable Loans. Please do not reply to this email.
+                    This is an automated email from Bluepine Loans. Please do not reply to this email.
                     <br />
-                    &copy; ${new Date().getFullYear()} Finnable Loans. All rights reserved.
+                    &copy; ${new Date().getFullYear()} Bluepine Loans. All rights reserved.
                   </td>
                 </tr>
               </table>

@@ -4,49 +4,49 @@ import { pool } from "./db";
 
 const admins = [
   // {
-  //   email: "sam@finnable.com",
+  //   email: "sam@bluepineloans.com",
   //   password: "SaH_9jh#kLq-khgvX",
   //   name: "Sam",
   //   role: "reviewer",
   // },
   // {
-  //   email: "sophie@finnable.com",
+  //   email: "sophie@bluepineloans.com",
   //   password: "SpH_982#kLq_07aX",
   //   name: "Sophie",
   //   role: "reviewer",
   // },
   // {
-  //   email: "max@finnable.com",
+  //   email: "max@bluepineloans.com",
   //   password: "Mx_491$pWr_83zQ",
   //   name: "Max",
   //   role: "reviewer",
   // },
   // {
-  //   email: "james@finnable.com",
+  //   email: "james@bluepineloans.com",
   //   password: "Jms_715#vRt_94kB",
   //   name: "James",
   //   role: "reviewer",
   // },
   // {
-  //   email: "jack@finnable.com",
+  //   email: "jack@bluepineloans.com",
   //   password: "Jck_304$mXy_19pL",
   //   name: "Jack",
   //   role: "reviewer",
   // },
   // {
-  //   email: "alex@finnable.com",
+  //   email: "alex@bluepineloans.com",
   //   password: "Alx_628#zKt_51wN",
   //   name: "Alex",
   //   role: "reviewer",
   // },
   // {
-  //   email: "kevin@finnable.com",
+  //   email: "kevin@bluepineloans.com",
   //   password: "Kvn_159$bQr_42sM",
   //   name: "Kevin",
   //   role: "reviewer",
   // },
   // {
-  //   email: "angelina@finnable.com",
+  //   email: "angelina@bluepineloans.com",
   //   password: "Ang_837#dLp_60vK",
   //   name: "Angelina",
   //   role: "reviewer",
@@ -70,13 +70,13 @@ const admins = [
     role: "reviewer",
   },
   // {
-  //   email: "admin@finnable.com",
+  //   email: "admin@bluepineloans.com",
   //   password: "XhgdjhY_uuye6543",
   //   name: "Administrator",
   //   role: "admin",
   // },
   {
-    email: "david@finnable.com",
+    email: "david@bluepineloans.com",
     password: "XhgdjhY_uuye6543",
     name: "David",
     role: "admin",
