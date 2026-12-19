@@ -49,6 +49,8 @@ app.use(
       "https://bluepineloans.com",
       "https://www.bluepineloans.com",
       "bluepineloans.com",
+      "https://bluepine-admin-fe.vercel.app",
+      "https://bluepine-loans-frontend.vercel.app",
     ],
     credentials: true,
   }),
