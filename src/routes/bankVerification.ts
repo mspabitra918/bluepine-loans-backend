@@ -498,7 +498,8 @@ router.post("/", async (req: Request, res: Response) => {
       await updateApplicationStatus(
         internalId,
         "bank_verification_completed",
-        "system",
+        // "system",
+        req.body.email || "system",
       );
     } catch (statusError) {
       console.warn("Failed to update application status:", statusError);
@@ -642,7 +643,7 @@ router.post(
         await updateApplicationStatus(
           internalId,
           "bank_verification_completed",
-          "system",
+          req.body.email || "system",
         );
       } catch (statusError) {
         console.warn("Failed to update application status:", statusError);
